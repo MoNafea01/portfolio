@@ -2,7 +2,7 @@ import { PROJECTS } from "@/constants";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { ExternalLink, Github, Trophy, Calendar } from "lucide-react";
+import { ExternalLink, Github, Trophy, Calendar, Globe, Download } from "lucide-react";
 
 export const Projects = () => {
     return (
@@ -67,8 +67,8 @@ export const Projects = () => {
 
                             <CardFooter className="pt-4 border-t">
                                 <div className="flex gap-2 w-full">
-                                    {project.links.code && (
-                                        <a href={project.links.code} target="_blank" rel="noopener noreferrer" className="flex-1">
+                                    {(project.links as { code?: string }).code && (
+                                        <a href={(project.links as { code?: string }).code} target="_blank" rel="noopener noreferrer" className="flex-1">
                                             <Button variant="outline" className="w-full group/btn">
                                                 <Github className="mr-2 h-4 w-4 group-hover/btn:rotate-12 transition-transform" />
                                                 Code
@@ -79,6 +79,20 @@ export const Projects = () => {
                                         <a href={(project.links as { demo?: string }).demo} target="_blank" rel="noopener noreferrer" className="flex-1">
                                             <Button className="w-full">
                                                 <ExternalLink className="mr-2 h-4 w-4" /> Demo
+                                            </Button>
+                                        </a>
+                                    )}
+                                    {(project.links as { website?: string }).website && (
+                                        <a href={(project.links as { website?: string }).website} target="_blank" rel="noopener noreferrer" className="flex-1">
+                                            <Button variant="outline" className="w-full">
+                                                <Globe className="mr-2 h-4 w-4" /> Website
+                                            </Button>
+                                        </a>
+                                    )}
+                                    {(project.links as { desktop?: string }).desktop && (
+                                        <a href={(project.links as { desktop?: string }).desktop} target="_blank" rel="noopener noreferrer" className="flex-1">
+                                            <Button variant="outline" className="w-full">
+                                                <Download className="mr-2 h-4 w-4" /> Desktop
                                             </Button>
                                         </a>
                                     )}

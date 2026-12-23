@@ -22,6 +22,15 @@ export const EDUCATION = [
 // Each description line is "Headline: sentence". The Experience section renders the headline in bold.
 export const EXPERIENCE = [
     {
+        role: "Applications Operations Engineer",
+        company: "Pulse by Solutions (Giza Systems)",
+        period: "Dec 2026 – Present",
+        type: "Full-time | On-site, New Cairo",
+        description: [
+            "Onboarding to Managed Services Operations: Preparing to operate managed services such as Kafka and HikCentral, plus internal company tools, with work covering monitoring, ticket handling, and SQL."
+        ]
+    },
+    {
         role: "Software & AI Engineer",
         company: "LuqmanAI",
         period: "Sep 2026 – Nov 2026",
@@ -94,21 +103,23 @@ export const EXPERIENCE = [
 export const PROJECTS = [
     {
         title: "AINO",
-        subtitle: "Node-Based Machine Learning Workflow Platform",
-        period: "Nov 2024 – Present",
+        subtitle: "Node-Based ML Workflow Platform",
+        period: "Oct 2024 – Present",
         award: "Top 10 Finalist · Egypt IoT & AI Challenge",
         links: {
             code: "https://github.com/MoNafea01/AI-NO",
-            demo: "https://www.youtube.com/watch?v=el-Ggeef4ZM"
+            demo: "https://www.youtube.com/watch?v=el-Ggeef4ZM",
+            website: "https://ai-no-blue.vercel.app",
+            desktop: "https://github.com/MoNafea01/AI-NO/releases/latest"
         },
         description: [
-            "Decoupled execution engine using FastAPI for CRUD operations and Celery/RabbitMQ for heavy background computations, keeping them off the main API thread. Selected among the Top 10 finalists out of 200+ graduation projects at the Egypt IoT & AI Challenge.",
-            "Concurrent DAG executor that resolves node dependencies via Topological Sorting and runs nodes of the same topological level concurrently.",
-            "Custom state-hashing execution cache that lets workflows resume incrementally, plus workflow version control with Undo/Redo and Restore.",
-            "Proprietary encrypted project format (.ainoprj) to secure and commercialize workflow distribution.",
-            "Multi-agent system whose agents call backend APIs through MCP tools to build pipelines and execute tasks."
+            "Visual ML pipelines with typed ports and a DAG execution engine: independent branches run concurrently, cached results are reused, and changes recompute only affected downstream nodes.",
+            "Parallel DAG execution engine that runs scikit-learn and PyTorch pipelines on Celery/RabbitMQ workers, executing independent nodes in parallel and recomputing only the nodes affected by a change.",
+            "Two editions from one codebase: a multi-user cloud edition (PostgreSQL, JWT, Celery) and a local edition (SQLite, no Docker or login) sharing the same API, engine, and UI.",
+            "Reusable, versioned subflows: fold part of a workflow into a single node, publish versions of it, and reuse it across projects.",
+            "Multi-agent assistant (first version): specialized agents for routing, retrieval, generation, and feedback turn natural-language requests into ML pipelines."
         ],
-        stack: ["FastAPI", "Celery", "RabbitMQ", "Redis", "PostgreSQL", "SQLAlchemy", "Docker Compose", "Nginx", "Scikit-Learn", "Keras", "TensorFlow"]
+        stack: ["FastAPI", "Celery", "RabbitMQ", "PostgreSQL", "SQLite", "PyTorch", "Scikit-Learn", "Docker", "GitHub Actions"]
     },
     {
         title: "LiveKit Saudi End-of-Utterance Detector",
@@ -197,7 +208,7 @@ export const PROJECTS = [
 
 export const SKILLS = {
     "Programming Languages": ["Python", "C#", "SQL"],
-    "AI & LLM": ["LangGraph", "LangChain", "DSPy", "RAG & Agentic RAG", "Multi-Agent Systems", "MCP", "Hugging Face", "LLaMA-Factory", "Fine-tuning (LoRA/QLoRA)", "Prompt Engineering", "vLLM"],
+    "AI & LLM": ["LangGraph", "LangChain", "DSPy", "RAG & Agentic RAG", "Multi-Agent Systems", "Tool Calling", "Hugging Face", "LLaMA-Factory", "Fine-tuning (LoRA/QLoRA)", "Prompt Engineering", "vLLM"],
     "Machine Learning": ["PyTorch", "TensorFlow/Keras", "Scikit-Learn", "NumPy", "Pandas", "Diffusion Models"],
     "Backend & Data": ["FastAPI", "REST API Design", "SQLAlchemy", "Pydantic", "Celery", "PostgreSQL", "MongoDB", "Redis", "Qdrant/pgvector", "MSSQL", ".NET/EF6", "ASP.NET Web Forms"],
     "Infra & MLOps": ["Docker & Compose", "Nginx", "RabbitMQ", "CI/CD (GitHub Actions)", "Prometheus", "Grafana", "Langfuse", "Wandb", "Azure"],
